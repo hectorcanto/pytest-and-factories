@@ -1,0 +1,98 @@
+[project]
+name = "pytest-and-factories"
+version = "0.1.0"
+description = "Samples for pytest and polyfactory"
+authors = [
+    {name = "Hector Canto",email = "hectorcanto@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.12,<4.0"
+dependencies = [
+    "fastapi (>=0.116.1,<0.117.0)",
+    "pydantic (>=2.11.7,<3.0.0)",
+    "requests (>=2.32.4,<3.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+package-mode = false
+
+[tool.poetry.group.dev.dependencies]
+ipython = "^9.4.0"
+
+[tool.poetry.group.tooling.dependencies]
+isort = "^6.0.1"
+ruff = "^0.12.8"
+
+[tool.poetry.group.tests.dependencies]
+pytest = "^8.4.1"
+pytest-cov = "^6.2.1"
+pytest-mock = "^3.14.1"
+polyfactory = "^2.22.1"
+faker = "^37.5.3"
+
+[tool.ruff]
+line-length = 120
+
+[tool.isort]
+#force-single-line = false
+multi_line_output = 3
+#use-parentheses = true
+include_trailing_comma = true
+
+
+[tool.coverage.run]
+branch = true
+data_file = ".reports/.coverage"
+
+[tool.coverage.html]
+directory = ".reports/htmlcov"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope= "module"
+pythonpath = ["src"]
+minversion = "8.2"
+# 8.2 due to pytest-asyncio 0.24
+addopts = [
+    "--cov=src",
+    "--junitxml=.reports/junitreport.xml",
+    # CI may need junitreport.xml in root
+    "--cov-report=term-missing:skip-covered",
+    "--cov-report=html",
+]
+# TODO(hector): link html cov with IDEs, only pycharm pro
+# Use pytes -m integration --cov-append if you want to run in blocks
+# Use pytest --no-cov to avoid coverage
+python_files = ["test_*.py", ]
+python_classes = ["Test_", ]
+python_functions = [ "test_", ]
+testpaths = ["tests", ]
+norecursedirs = [".*", "build", "dist"]
+junit_family = "xunit2"
+log_cli = true
+log_cli_level="INFO"
+log_cli_format="%(levelname)s - %(name)s - %(message)s - %(pathname)s:%(lineno)s"
+# "You can use D: (default) as prefix if you don't want to override existing environment variables:"
+filterwarnings = [
+    "ignore:Deprecated call to `pkg_resources.declare_namespace\\('google.logging'\\)`:DeprecationWarning",
+    "ignore:Deprecated call to `pkg_resources.declare_namespace\\('google'\\)`:DeprecationWarning",
+]
+env = [
+    "PYTHONBREAKPOINT=ipdb.set_trace",
+    "ENV_STAGE=PROD",  # only important if LIVE, but it might be useful for some tests
+    "ENV_PURPOSE=TEST",
+    "TEST_LOG_LEVEL=INFO",
+
+]
+markers = [
+  "current:current tests being developed",
+  "smoke:simpler tests, to be run first and check the basics",
+  "unit: unitary tests, no dependencies",
+  "integration:tests against real services, usually containers",
+  "instrumented:tests against real servers, dangerous, it might imply costs",
+]
