@@ -182,14 +182,14 @@ docs-clean:  # Remove docs-related folder
 ### Migrations
 
 migrate-apply: # # Apply all migrations
-	poetry run alembic upgrade head
+	alembic upgrade head
 
 # TODO(hector): raise question if create is better than generate (see other tools like Django or Express)
 migrate-generate:  ## Auto generate an Alembic migration according to SQLAlchemy schemas
-	poetry run alembic revision --autogenerate
+	alembic revision --autogenerate -m
 
 migrate-rollback:  ## Rollback one migration
-	poetry run alembic downgrade -1
+	alembic downgrade -1
 
 
 #### packaging

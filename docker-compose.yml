@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: 'postgres'
+      POSTGRES_PASSWORD: 'p4ssw0rd'
+      POSTGRES_DB: 'ahead'
+    command: [ "postgres", "-c", "log_statement=all" ]
+    volumes:
+      - ./deploy/create_db.sql:/docker-entrypoint-initdb.d/create_databases.sql
+      #- ./init-db.sql:/docker-entrypoint-initdb.d/create_databases.sql
+
+    ports:
+      - "${POSTGRES_HOST_PORT:-5432}:5432"
+    healthcheck:
+      test: "pg_isready -q -U postgres"
+      interval: 3s
+      timeout: 5s
+      retries: 10

@@ -107,6 +107,16 @@ Pytest fixture system is highly modular and flexible if used right:
 
 ## Related articles
 
+# Code
+
+## Set up
+
+```shell
+pipx inject poetry2 poetry-plugin-shell
+poetry install --with dev
+poetry self add poetry-plugin-shell
+```
+
 # Test
 
 ## Running
