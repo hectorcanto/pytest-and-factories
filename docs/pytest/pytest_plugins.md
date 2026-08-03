@@ -5,14 +5,14 @@
 - factoryboy
 - polyfactory
 
-Soon in your path to create synthetic data you will need a programatic way to do it. Apart from
+Soon in your path to create synthetic data you will need a programmatic way to do it. Apart from
 copying data from real services (which is fine) there are a few libraries that help you create
-data fixtures in bulk. The are usually called
+data fixtures in bulk.
 
 For more information about fixtures, go to the [fixtures' article](./fixtures.md) in this guide
 
 These days I work a lot with pydantic so after years working with FactoryBoy I switched to
-polyfactory which is a better match to Pydantic models. Additionally, Polyfactory also has
+polyfactory which is a better match to Pydantic models. Additionally, PolyFactory also has
 a good support for SQLAlchemy so it covers my most basic needs.
 
 Bottom line, both rely on `faker` and other modules and libraries like `random`, so the essence

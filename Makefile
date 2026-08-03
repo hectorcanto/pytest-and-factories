@@ -1,7 +1,7 @@
 #!/usr/bin/make -f
 # Run `make` or `make help` to get the list
 # Rename or reference them at your own
-# Recommendation, group them to enhace autocompletion, like `lint-something`
+# Recommendation, group them to enhance autocompletion, like `lint-something`
 # Use `@` at the beginning of a line to hide it from prompting
 # Most commands are configured through pyproject.toml by default or explicitly
 

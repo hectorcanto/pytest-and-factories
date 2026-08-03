@@ -21,7 +21,7 @@ def test_simplest():
     sut = SystemUnderTest()
     # act
     result = sut.function(entry)
-    # asert
+    # assert
     assert result == expected
 
 

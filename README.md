@@ -23,7 +23,7 @@ In this repository
   * Test doubles and mocks
   * Monkeypatching
   * Log capture
-  * Generate synthetic data programmaticaly (with factories)
+  * Generate synthetic data programmatically (with factories)
 * Advance usages for:
   * pydantic
   * fastapi

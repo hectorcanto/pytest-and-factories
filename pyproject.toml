@@ -101,4 +101,5 @@ markers = [
   "unit: unitary tests, no dependencies",
   "integration:tests against real services, usually containers",
   "instrumented:tests against real servers, dangerous, it might imply costs",
+  "scoped_fixtures:tests exercising scoped fixtures",
 ]
