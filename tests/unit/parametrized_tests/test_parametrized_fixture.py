@@ -1,7 +1,7 @@
 import httpx
 import pytest
 
-from tests.unit.parametrized_tests.conftest import Environment
+from tests.common import Environment
 
 
 # TODO intercept call and return 200 magically
