@@ -20,7 +20,7 @@ Placing fixture in conftest let you make it:
 
 Additionally, you can set up a lot of things in conftest:
 - register fixtures
-- configure things like log
+- configure things like logging
 - prompt things
 - add hooks to pytest
 - set markers
@@ -28,11 +28,14 @@ Additionally, you can set up a lot of things in conftest:
 
 """
 
+from faker import Faker
+from polyfactory import BaseFactory
+from polyfactory.factories import DataclassFactory
+from polyfactory.pytest_plugin import register_fixture
 import pytest
 
-from project.domain.value_objects import Price
-from tests.factories import PriceFactory
-from polyfactory.pytest_plugin import register_fixture
+from tests.extensions.faker_ext import StatesProvider
+from tests.factories import PriceFactory, AddressFactory
 
 
 @pytest.fixture
@@ -44,3 +47,23 @@ def test_name(request) -> str:
 
 
 register_fixture(PriceFactory, name="price_fx")
+fake = Faker()
+AddressFactory.__faker__.add_provider(StatesProvider)
+
+def pytest_configure(config):
+    """General configuration between running the test suite"""
+
+    # TODO
+    # configure_test_logging(info_logs=("asyncio", "blib2to3"))
+    # log_basic_conf(FORBIDDEN_WORDS)
+    BaseFactory.__faker__.add_provider(StatesProvider)
+    DataclassFactory.__faker__.add_provider(StatesProvider)
+    AddressFactory.__faker__.add_provider(StatesProvider)
+
+
+
+
+
+@pytest.fixture(scope="session", autouse=True)
+def register_fake_providers():
+    fake.add_provider(StatesProvider)

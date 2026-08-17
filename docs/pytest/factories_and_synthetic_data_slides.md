@@ -26,5 +26,16 @@
 ## Advanced usages
 
 - Make your own faker provider
-- Fix the seed
+- Fix the seed (determinism)
 - Nested objects
+
+## Not covered
+
+- faker CLI
+- create our own locales
+- install faker plugins
+
+## Caveats
+
+- internal `__faker__` is a mess
+- random seed causes non-deterministic tests

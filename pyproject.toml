@@ -42,7 +42,8 @@ polyfactory = ">=2.22.1"
 faker = ">=37.5.3"
 pytest-ordering = "*"
 deepdiff = ">=8.6"
-
+ipdb = ">=0.13.13"
+parso = ">=0.8.7" # needed for ipdb in python 3.14 apparently
 
 [tool.poetry.group.test.dependencies]
 pytest-asyncio = "^1.4.0"
@@ -96,7 +97,7 @@ filterwarnings = [
     "ignore:Deprecated call to `pkg_resources.declare_namespace\\('google'\\)`:DeprecationWarning",
 ]
 env = [
-    "PYTHONBREAKPOINT=ipdb.set_trace",
+    # "PYTHONBREAKPOINT=ipdb.set_trace",
     "ENV_STAGE=PROD",  # only important if LIVE, but it might be useful for some tests
     "ENV_PURPOSE=TEST",
     "TEST_LOG_LEVEL=INFO",

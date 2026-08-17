@@ -29,3 +29,19 @@ For test types I usually divide:
 - `use_fixtures`: usually fixtures are injected as parameter so you can use their returning/yielding
   value, but sometimes you just want fixtures to prepare the environment. In that case you can do
   `@pytest.mark.use_fixtures("mocked_db")` and ignore their yield.
+
+### Plugins markers
+
+- `pytest-ordering`: first, last, second ...
+  - these markers are not registered, you have to do it
+  - ordering test is a bit antipattern, but it makes sense for smoke tests going first
+
+### Custom markers
+
+I often add a `current` marker, for the tests I'm developing. 
+
+Also, you can set automatic markers based in any condition. I often configure pytest with 
+`tests/conftest.py::pytest_configure` to add a marker based on the folder subpath: if `/unit/` then
+add the marker unit. Then, tests are organized per domain or app and main test type.
+
+Alternatively, you can `pytest --lf` to run the last failed tests

@@ -4,6 +4,9 @@ from dataclasses import dataclass
 from decimal import Decimal
 from enum import StrEnum, auto
 
+import annotated_types
+from sqlalchemy.sql.annotation import Annotated
+
 
 class Currency(StrEnum):
     @staticmethod
@@ -19,7 +22,7 @@ class Currency(StrEnum):
 
 @dataclass(frozen=True, slots=True)
 class Price:
-    amount: int | float
+    amount: Annotated[int | float, annotated_types.Gt(0)]
     currency: Currency
 
     def __post_init__(self) -> None:
@@ -35,3 +38,14 @@ class Price:
         if self.currency != other.currency:
             raise ValueError("Cannot sum prices in different currencies")
         return Price(amount=self.amount + other.amount, currency=self.currency)
+
+
+@dataclass(frozen=True, slots=True)
+class Address:
+    address1: str
+    address2: str
+    zip: str
+    city: str
+    state: str
+    country_code: str
+    phone_number: str | None = None
