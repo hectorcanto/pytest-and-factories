@@ -30,6 +30,10 @@ Additionally, you can set up a lot of things in conftest:
 
 import pytest
 
+from project.domain.value_objects import Price
+from tests.factories import PriceFactory
+from polyfactory.pytest_plugin import register_fixture
+
 
 @pytest.fixture
 def test_name(request) -> str:
@@ -37,3 +41,6 @@ def test_name(request) -> str:
     return request.node.name
 
 # TODO: parametrized fixture, indirect parametrized fixture
+
+
+register_fixture(PriceFactory, name="price_fx")

@@ -16,7 +16,7 @@ A good way to use fixtures is [pytest-mock](https://pytest-mock.readthedocs.io/e
 """
 import asyncio
 
-import httpx
+import httpx2
 import pytest
 import pytest_asyncio
 from pytest_mock import MockerFixture
@@ -55,6 +55,6 @@ async def test_remember_loop():
 
 """This example has a session fixture scope (instantiated once) but attached to the function loop"""
 @pytest_asyncio.fixture(scope="session", loop_scope="function")
-async def async_client() -> httpx.AsyncClient:
-    async with httpx.AsyncClient(base_url="https://api.example.com") as client:
+async def async_client() -> httpx2.AsyncClient:
+    async with httpx2.AsyncClient(base_url="https://api.example.com") as client:
         yield client

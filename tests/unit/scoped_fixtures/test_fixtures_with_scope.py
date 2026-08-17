@@ -20,7 +20,7 @@ def local_fixture_fx():
 # you can mark tests globally for a whole package, implicit but convenient sometimes
 pytestmark = [
     pytest.mark.usefixtures("local_fixture"),
-    pytest.mark.scoped_fixtures,  # try pytest -m scoped_fixtures
+    pytest.mark.scoped_fixtures,  # try pytest -m scoped_fixturesF
 ]
 
 

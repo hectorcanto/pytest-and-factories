@@ -1,6 +1,6 @@
 import dataclasses
 
-import httpx
+import httpx2
 import pytest
 
 from tests.common import ENVIRONMENTS, Environment
@@ -13,8 +13,8 @@ def environment(request: pytest.FixtureRequest) -> Environment:
 
 
 @pytest.fixture
-async def async_client(environment: Environment) -> httpx.AsyncClient:
-    async with httpx.AsyncClient(
+async def async_client(environment: Environment) -> httpx2.AsyncClient:
+    async with httpx2.AsyncClient(
             base_url=environment.base_url, timeout=environment.timeout
     ) as client:
         yield client
