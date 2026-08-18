@@ -26,3 +26,5 @@ def cool_test(cool_fixture):
     assert result ==  expected
 ```
 
+
+<!-- TODO(hector): request.add_finalizer -->

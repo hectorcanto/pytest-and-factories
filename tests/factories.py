@@ -48,7 +48,6 @@ class FrenchAddressFactory(AddressFactory):
 
     https://faker.readthedocs.io/en/master/locales/fr_FR.html
     """
-
     __faker__ = Faker(locale="fr_FR")
 
     # specific
@@ -61,6 +60,7 @@ class FrenchAddressFactory(AddressFactory):
     zip = Use(lambda: FrenchAddressFactory.__faker__.postcode())
     city = Use(lambda: FrenchAddressFactory.__faker__.city())
     phone_number = Use(lambda: FrenchAddressFactory.__faker__.phone_number())
+
 
 class JapanAddressFactory(AddressFactory):
 

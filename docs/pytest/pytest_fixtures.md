@@ -4,7 +4,7 @@
 
 - Reusable: `scope={function, class, module, session}`
 - Parameterizable
-- Lazy import with conftest 
+- Lazy import with `conftest` 
 - Maintainability (less code)
 
 ## Tips
@@ -42,7 +42,7 @@
 
 - fixture scopes are not async scopes
 - pytest_asyncion.fixture have `scope` and `loop_scope`
-  - by default `function` scope and `module` loop_scope
+  - by default `function` scope and `function` loop_scope
 - so ... tests need to live in the same loop_scope as the fixtures
 
 ## Coding tips
